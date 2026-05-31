@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Recursive Latent Action Compression for Humanoid Control</title>
+    <meta
+      name="description"
+      content="Project page for recursive latent action compression and reusable hierarchical interfaces for humanoid control."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-nav" aria-label="Primary navigation">
+      <a class="brand" href="#top">RLAC</a>
+      <nav>
+        <a href="#overview">Overview</a>
+        <a href="#gallery">Demos</a>
+        <a href="#hierarchy">Hierarchy</a>
+        <a href="#results">Results</a>
+        <a href="#citation">Citation</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <video
+          class="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          poster="assets/posters/speed_latent_l3_k10.jpg"
+        >
+          <source src="assets/videos/speed_latent_l3_k10.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <p class="eyebrow">Humanoid control through reusable latent interfaces</p>
+          <h1 id="hero-title">Recursive Latent Action Compression for Humanoid Control</h1>
+          <p class="hero-copy">
+            We recursively compress a pretrained humanoid latent action controller into smaller
+            and longer-horizon action interfaces, then reuse the frozen decoder stack for tracking,
+            locomotion, interpolation, and motion composition.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="assets/docs/paper.pdf">Paper</a>
+            <a class="button" href="#gallery">Watch Demos</a>
+            <a class="button" href="#citation">BibTeX</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="summary-strip" aria-label="Method highlights">
+        <div>
+          <strong>L1</strong>
+          <span>32D latent action to 69D PD control</span>
+        </div>
+        <div>
+          <strong>L2</strong>
+          <span>recursive compression into the L1 action interface</span>
+        </div>
+        <div>
+          <strong>Temporal</strong>
+          <span>one latent can control fixed-horizon action sequences</span>
+        </div>
+      </section>
+
+      <section id="overview" class="section two-column">
+        <div>
+          <p class="section-kicker">Overview</p>
+          <h2>Learned action spaces can themselves become action spaces.</h2>
+        </div>
+        <div class="prose">
+          <p>
+            A latent-action humanoid policy usually ends after one decoder maps a compact code to
+            motor commands. This project asks whether that learned latent action interface is
+            itself compressible. Instead of decoding a new low-dimensional code directly to joint
+            actions, each higher layer decodes into the previous layer's latent action space.
+          </p>
+          <p>
+            The result is a reusable hierarchy: downstream policies choose actions at the highest
+            available level, while frozen decoders map those choices back to full-body PD commands.
+            The page below collects visual evidence for smooth latent interpolation, temporal
+            abstraction, and cross-task reuse.
+          </p>
+        </div>
+      </section>
+
+      <section id="gallery" class="section">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Demos</p>
+            <h2>Latent interpolation, composition, and transitions</h2>
+          </div>
+          <div class="filters" role="list" aria-label="Video filters">
+            <button class="filter-button active" data-filter="all" type="button">All</button>
+            <button class="filter-button" data-filter="interpolation" type="button">Interpolation</button>
+            <button class="filter-button" data-filter="composition" type="button">Composition</button>
+            <button class="filter-button" data-filter="hierarchy" type="button">Hierarchy</button>
+            <button class="filter-button" data-filter="transition" type="button">Transition</button>
+          </div>
+        </div>
+        <div id="demo-grid" class="demo-grid" aria-live="polite"></div>
+      </section>
+
+      <section id="hierarchy" class="section hierarchy-section">
+        <div class="section-heading compact">
+          <div>
+            <p class="section-kicker">Latent hierarchy</p>
+            <h2>Recursive decoders map into previously learned interfaces</h2>
+          </div>
+          <p>
+            Each layer is trained as a frozen, reusable interface for later policies. Fixed-horizon
+            variants hold a latent for multiple simulation steps and emit a sequence through the
+            lower-level interface.
+          </p>
+        </div>
+
+        <div class="pipeline" aria-label="Recursive latent action pipeline">
+          <div class="pipe-node">
+            <span class="node-label">Policy</span>
+            <strong>z3</strong>
+            <small>longer horizon latent</small>
+          </div>
+          <div class="pipe-arrow">to</div>
+          <div class="pipe-node accent-a">
+            <span class="node-label">D3</span>
+            <strong>z2 sequence</strong>
+            <small>temporal compression</small>
+          </div>
+          <div class="pipe-arrow">to</div>
+          <div class="pipe-node accent-b">
+            <span class="node-label">D2</span>
+            <strong>z1 sequence</strong>
+            <small>recursive latent action</small>
+          </div>
+          <div class="pipe-arrow">to</div>
+          <div class="pipe-node accent-c">
+            <span class="node-label">D1</span>
+            <strong>PD actions</strong>
+            <small>full-body control</small>
+          </div>
+        </div>
+      </section>
+
+      <section id="results" class="section">
+        <div class="section-heading compact">
+          <div>
+            <p class="section-kicker">Results draft</p>
+            <h2>Learning curves and downstream comparisons</h2>
+          </div>
+          <p>
+            These charts are copied from the current experiment outputs. Replace them with the final
+            camera-ready plots once the remaining runs are selected.
+          </p>
+        </div>
+        <div class="figure-grid">
+          <figure>
+            <img src="assets/images/learning_speed.png" alt="Downstream learning speed comparison" />
+            <figcaption>Early downstream learning speed.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/images/final_ceiling.png" alt="Final downstream performance comparison" />
+            <figcaption>Final performance ceiling comparison.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/images/tracking_global_steps.png" alt="Tracking reward by global steps" />
+            <figcaption>Tracking reward normalized by global steps.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="citation" class="section citation-section">
+        <div>
+          <p class="section-kicker">Citation</p>
+          <h2>BibTeX</h2>
+        </div>
+        <pre><code>@article{anonymous2026recursive,
+  title   = {Recursive Latent Action Compression for Humanoid Control},
+  author  = {Anonymous Authors},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</code></pre>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Recursive Latent Action Compression for Humanoid Control</span>
+      <span>Project page draft, May 2026</span>
+    </footer>
+
+    <script src="demos.js"></script>
+  </body>
+</html>

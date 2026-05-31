@@ -1,4 +1,4 @@
-# Recursive Latent Action Compression Project Page
+# Motion Pyramid Project Page
 
 Static project page draft for the humanoid hierarchy paper.
 
